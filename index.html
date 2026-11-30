@@ -1,123 +1,346 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Create, save, and explore color palettes.">
-  <title>Color Palette Studio</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Create, customize, save, and explore beautiful color palettes with Color Palette Studio.">
+
+    <title>Color Palette Studio</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
 </head>
+
 <body>
-  <header class="site-header">
-    <a class="brand" href="#home">Palette Studio</a>
-    <nav aria-label="Main navigation">
-      <a href="#generator">Generator</a>
-      <a href="#saved">My palettes</a>
-    </nav>
-  </header>
 
-  <main id="home">
-    <section class="intro" aria-labelledby="page-title">
-      <p class="eyebrow">A little color inspiration</p>
-      <h1 id="page-title">Make a palette that feels right.</h1>
-      <p>Explore a set of colors, keep the ones you love, and save your ideas.</p>
-    </section>
+    <!-- HEADER -->
+    <header class="site-header">
+        <a class="brand" href="#home">Palette Studio</a>
 
-    <section id="generator" class="panel generator-panel" aria-labelledby="generator-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Create</p>
-          <h2 id="generator-title">Your color palette</h2>
-        </div>
+        <nav aria-label="Main navigation">
+            <a href="#generator">Generator</a>
+            <a href="#statistics">Statistics</a>
+            <a href="#saved">My Palettes</a>
+        </nav>
+    </header>
 
-        <label class="harmony-control" for="harmony-select">
-          Color harmony
-          <select id="harmony-select">
-            <option value="analogous">Analogous</option>
-            <option value="complementary">Complementary</option>
-            <option value="triadic">Triadic</option>
-          </select>
-        </label>
 
-        <label class="mode-control" for="palette-mode">
-          Palette mode
-          <select id="palette-mode">
-            <option value="random">Random</option>
-            <option value="pastel">Pastel</option>
-            <option value="dark">Dark tones</option>
-          </select>
-        </label>
-      </div>
+    <main id="home">
 
-      <div id="generated-palette" class="color-grid" aria-live="polite"></div>
-      <p id="status-message" class="status-message" role="status"></p>
+        <!-- INTRODUCTION -->
+        <section class="intro" aria-labelledby="page-title">
 
-      <div class="format-row" role="group" aria-label="Color code format">
-        <span>Show codes as:</span>
-        <button id="hex-format-button" class="format-button active"
-                type="button" aria-pressed="true">HEX</button>
-        <button id="rgb-format-button" class="format-button"
-                type="button" aria-pressed="false">RGB</button>
-        <button id="copy-palette-button" class="button button-secondary" type="button">
-          Copy all 5 HEX codes
-        </button>
-      </div>
+            <p class="eyebrow">A little color inspiration</p>
 
-      <div class="button-row">
-        <button id="generate-button" class="button button-primary" type="button">
-          Generate palette
-        </button>
+            <h1 id="page-title">
+                Make a palette that feels right.
+            </h1>
 
-        <label class="name-control" for="palette-name">
-          Palette name
-          <input id="palette-name" type="text" maxlength="40"
-                 placeholder="My new palette">
-        </label>
+            <p>
+                Explore a set of colors, keep the ones you love,
+                and save your creative ideas.
+            </p>
 
-        <button id="save-button" class="button button-secondary" type="button">
-          Save palette
-        </button>
-      </div>
-    </section>
+        </section>
 
-    <section class="panel color-info-panel" aria-labelledby="color-info-title">
-      <p class="eyebrow">Learn a color</p>
-      <h2 id="color-info-title">Color details</h2>
-      <p id="color-info">
-        Choose a color’s details button to look up its name and useful color information.
-      </p>
-    </section>
 
-    <section id="saved" class="saved-section" aria-labelledby="saved-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Your collection</p>
-          <h2 id="saved-title">Saved Palettes</h2>
-        </div>
+        <!-- COLOR PALETTE GENERATOR -->
+        <section
+            id="generator"
+            class="panel generator-panel"
+            aria-labelledby="generator-title"
+        >
 
-        <div class="filters">
-          <label for="search-input">
-            Search by name
-            <input id="search-input" type="search" placeholder="Find a palette">
-          </label>
+            <div class="section-heading">
 
-          <label for="color-filter">
-            Filter by color
-            <input id="color-filter" type="color" value="#6c63ff">
-          </label>
-        </div>
-      </div>
+                <div>
+                    <p class="eyebrow">Create</p>
+                    <h2 id="generator-title">Your Color Palette</h2>
+                </div>
 
-      <div id="saved-palettes" class="saved-grid" aria-live="polite"></div>
-      <p id="empty-message" class="empty-message">
-        No palettes saved yet. Make one above and save it here.
-      </p>
-    </section>
-  </main>
+                <!-- COLOR HARMONY -->
+                <label class="harmony-control" for="harmony-select">
+                    Color Harmony
 
-  <footer>
-    <p>Made for exploring color, one palette at a time.</p>
-  </footer>
+                    <select id="harmony-select">
+                        <option value="analogous">Analogous</option>
+                        <option value="complementary">Complementary</option>
+                        <option value="triadic">Triadic</option>
+                    </select>
+                </label>
+
+
+                <!-- PALETTE MODE -->
+                <label class="mode-control" for="palette-mode">
+                    Palette Mode
+
+                    <select id="palette-mode">
+                        <option value="random">Random</option>
+                        <option value="pastel">Pastel</option>
+                        <option value="dark">Dark Tones</option>
+                    </select>
+                </label>
+
+            </div>
+
+
+            <!-- GENERATED COLORS -->
+            <div
+                id="generated-palette"
+                class="color-grid"
+                aria-live="polite"
+            ></div>
+
+
+            <!-- STATUS MESSAGE -->
+            <p
+                id="status-message"
+                class="status-message"
+                role="status"
+            ></p>
+
+
+            <!-- COLOR FORMAT OPTIONS -->
+            <div class="format-row" role="group" aria-label="Color code format">
+
+                <span>Show codes as:</span>
+
+                <button
+                    id="hex-format-button"
+                    class="format-button active"
+                    type="button"
+                    aria-pressed="true"
+                >
+                    HEX
+                </button>
+
+                <button
+                    id="rgb-format-button"
+                    class="format-button"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    RGB
+                </button>
+
+                <button
+                    id="copy-palette-button"
+                    class="button button-secondary"
+                    type="button"
+                >
+                    Copy All 5 HEX Codes
+                </button>
+
+            </div>
+
+
+            <!-- GENERATOR ACTIONS -->
+            <div class="button-row">
+
+                <button
+                    id="generate-button"
+                    class="button button-primary"
+                    type="button"
+                >
+                    Generate Palette
+                </button>
+
+
+                <label class="name-control" for="palette-name">
+                    Palette Name
+
+                    <input
+                        id="palette-name"
+                        type="text"
+                        maxlength="40"
+                        placeholder="My new palette"
+                    >
+                </label>
+
+
+                <button
+                    id="save-button"
+                    class="button button-secondary"
+                    type="button"
+                >
+                    Save Palette
+                </button>
+
+
+                <!-- CANCEL EDIT: ONLY ONE BUTTON -->
+                <button
+                    id="cancel-edit-button"
+                    class="button button-secondary"
+                    type="button"
+                    hidden
+                >
+                    Cancel Edit
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- PALETTE STATISTICS -->
+        <section
+            id="statistics"
+            class="panel statistics"
+            aria-labelledby="statistics-title"
+        >
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Your progress</p>
+                    <h2 id="statistics-title">Palette Statistics</h2>
+                </div>
+            </div>
+
+
+            <div class="stats-container">
+
+                <article class="stat-card">
+                    <h3>Total Palettes</h3>
+                    <p id="total-palettes">0</p>
+                </article>
+
+
+                <article class="stat-card">
+                    <h3>Total Colors</h3>
+                    <p id="total-colors">0</p>
+                </article>
+
+
+                <article class="stat-card">
+                    <h3>Average Brightness</h3>
+                    <p id="average-brightness">0</p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- COLOR INFORMATION / API -->
+        <section
+            class="panel color-info-panel"
+            aria-labelledby="color-info-title"
+        >
+
+            <p class="eyebrow">Learn a color</p>
+
+            <h2 id="color-info-title">Color Details</h2>
+
+            <p id="color-info">
+                Choose a color's Details button to look up its name
+                and useful color information.
+            </p>
+
+        </section>
+
+
+
+        <!-- SAVED PALETTES -->
+        <section
+            id="saved"
+            class="saved-section"
+            aria-labelledby="saved-title"
+        >
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">Your collection</p>
+                    <h2 id="saved-title">Saved Palettes</h2>
+                </div>
+
+
+                <!-- SEARCH AND FILTER OPTIONS -->
+                <div class="filters">
+
+                    <!-- SEARCH BY NAME -->
+                    <label for="search-input">
+                        Search by Name
+
+                        <input
+                            id="search-input"
+                            type="search"
+                            placeholder="Find a palette"
+                        >
+                    </label>
+
+
+                    <!-- FILTER BY EXACT HEX COLOR -->
+                    <label for="color-filter">
+                        Filter by HEX Color
+
+                        <input
+                            id="color-filter"
+                            type="text"
+                            placeholder="#6c63ff"
+                            maxlength="7"
+                        >
+                    </label>
+
+
+                    <!-- FAVORITE ONLY FILTER -->
+                    <label class="favorite-filter" for="favorite-filter">
+
+                        <input
+                            id="favorite-filter"
+                            type="checkbox"
+                        >
+
+                        Show Favorites Only
+
+                    </label>
+
+
+                    <!-- CLEAR ALL FILTERS -->
+                    <button
+                        id="clear-filters-button"
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Clear Filters
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- SAVED PALETTES ARE RENDERED BY JAVASCRIPT -->
+            <div
+                id="saved-palettes"
+                class="saved-grid"
+                aria-live="polite"
+            ></div>
+
+
+            <!-- EMPTY MESSAGE -->
+            <p id="empty-message" class="empty-message">
+                No palettes saved yet. Make one above and save it here.
+            </p>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            Made for exploring color, one palette at a time.
+        </p>
+    </footer>
+
 </body>
 </html>
